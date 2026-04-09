@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Мои избранные рецепты</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Стили карточек на странице избранного */
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      width: 300px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      background-color: #fff;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .remove-btn {
+      margin-top: 10px;
+      padding: 10px 16px;
+      border: none;
+      background-color: #e67e22;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .remove-btn:hover {
+      background-color: #d35400;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Мои избранные рецепты</h2>
+    <div class="grid" id="favoritesContainer"></div>
+  </div>
+
+  <script>
+    // Все рецепты сайта (дублируем массив с main страницы)
+    const allRecipes = [
+      {id: "1", name: "Говяжьи рёбрышки в соусе барбекю", image: "ribs.jpg", ingredients: "1.5 кг говяжьих рёбрышек, Соль, перец, Лук, Чеснок, Соус барбекю"},
+      {id: "2", name: "Паста с чесночным соусом и брокколи", image: "he.jpg", ingredients: "Паста, Брокколи, Чеснок, Масло, Сыр"},
+      {id: "3", name: "Куриное филе в сливочном соусе с грибами", image: "chicken.jpg", ingredients: "Куриное филе, Шампиньоны, Лук, Сливки, Масло, Соль, Перец"},
+      {id: "4", name: "Яблочный крамбл (быстрый десерт)", image: "unnamed.jpg", ingredients: "Яблоки, Сахар, Корица, Мука, Масло, Овсяные хлопья"}
+    ];
+
+    const favoritesContainer = document.getElementById("favoritesContainer");
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    if(favorites.length === 0){
+      favoritesContainer.innerHTML = "<p>Вы ещё не добавили рецепты в избранное.</p>";
+    }
+
+    favorites.forEach(id => {
+      const recipe = allRecipes.find(r => r.id === id);
+      if(recipe){
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h4>${recipe.name}</h4>
+          <img src="${recipe.image}" alt="${recipe.name}">
+          <p>Ингредиенты: ${recipe.ingredients}</p>
+          <button class="remove-btn">❌ Убрать из избранного</button>
+        `;
+        favoritesContainer.appendChild(card);
+
+        const removeBtn = card.querySelector(".remove-btn");
+        removeBtn.addEventListener("click", () => {
+          favorites = favorites.filter(favId => favId !== recipe.id);
+          localStorage.setItem("favorites", JSON.stringify(favorites));
+          card.remove();
+          if(favorites.length === 0){
+            favoritesContainer.innerHTML = "<p>Вы ещё не добавили рецепты в избранное.</p>";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

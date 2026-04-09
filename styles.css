@@ -1,0 +1,239 @@
+:root {
+  --bg: #fdfaf8;
+  --card: #ffffff;
+  --accent: #e36b2a;
+  --muted: #555;
+  --radius: 6px;
+  --shadow: 0 6px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Сброс */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: transparent; /* убираем белый фон */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #222;
+  line-height: 1,6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  background-size: 0% 0%; /* растягиваем фон на всю страницу */
+}
+
+/* --- Общий контейнер --- */
+.page-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  min-height: 100vh; /* чтобы фон тянулся до низа */
+}
+
+/* --- Центральная колонка --- */
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  margin: 0 16px;
+  border-radius: 14px;
+  padding-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* --- Боковые картинки --- */
+.side-img {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: 280px;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  filter: brightness(0.95);
+}
+
+.side-img.left { left: 0; }
+.side-img.right { right: 0; }
+
+.side-img:hover { opacity: 1; }
+
+/* --- Герой --- */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(120deg, #fff, #fff0);
+  border-bottom: 1px solid #eee;
+  border-radius: 14px 14px 0 0;
+}
+
+.hero h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.hero p { color: var(--muted); }
+
+.cta {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.cta:hover { background: #cf5e1f; }
+
+/* --- Контейнеры --- */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* --- Рецепты --- */
+.recipes h3,
+.about h3,
+.contacts h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* авто-адаптив */
+  gap: 24px;
+  justify-items: stretch;
+  align-items: start;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+
+/* --- Карточки рецептов --- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 25px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card h4 { margin-bottom: 6px; color: #333; }
+
+.time {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.card ul,
+.card ol {
+  margin-left: 20px;
+  margin-bottom: 8px;
+}
+
+/* --- Фото рецептов --- */
+.ribs-img,
+.he-img,
+.unnamed-img,
+.chicken-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- О сайте и контакты --- */
+.about,
+.contacts {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-top: 24px;
+}
+
+/* --- Подвал --- */
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 20px;
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+/* --- Адаптив --- */
+@media (max-width: 1000px) {
+  .side-img { display: none; }
+
+  .main-content {
+    margin: 0;
+    border-radius: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+#weekly-recipe {
+  text-align: center;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #fffaf5;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  max-width: 500px;
+}
+
+.recipe-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.recipe-card h4 {
+  color: #e36b2a;
+  font-size: 1.3em;
+  margin: 10px 0;
+}
+
+
+
+
+

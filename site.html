@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Кулинария — простые рецепты</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+
+
+<body>
+  <!-- 🔹 Ссылка на страницу "Мои избранные" -->
+  <div style="text-align: center; margin: 20px 0;">
+    <a href="favorites.html" class="favorites-link" style="
+      display: inline-block;
+      background-color: #e67e22;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(230, 126, 34, 0.4);
+      transition: all 0.3s ease;
+    ">⭐ Мои избранные</a>
+  </div>
+  <div class="page-layout">
+    <!-- Левая картинка -->
+    <img src="left.jpg" alt="Левая картинка" class="side-img left">
+
+    <!-- Центральный блок с сайтом -->
+    <main class="main-content">
+      <!-- Главный блок -->
+      <section class="hero">
+        <div class="container">
+          <h2>Вкусные и простые рецепты</h2>
+          <p>Подборка завтраков, обедов и десертов на каждый день 🍽️</p>
+          <a class="cta" href="#recipes">Посмотреть рецепты</a>
+        </div>
+      </section>
+
+      <!-- 🔹 Блок "Рецепт недели" -->
+<section id="weekly-recipe" class="container">
+  <h3>🥘 Рецепт недели</h3>
+  <div id="recipeContainer" class="recipe-card"></div>
+</section>
+
+<script>
+  const recipes = [
+    {
+      name: "Паста с томатами и базиликом",
+      image: "images/tomato.JPG",
+      ingredients: ["Паста", "Помидоры", "Базилик", "Оливковое масло", "Соль"]
+    },
+    {
+      name: "Салат Цезарь",
+      image: "images/salad.jpg",
+      ingredients: ["Салат", "Курица", "Сыр пармезан", "Гренки", "Соус Цезарь"]
+    },
+    {
+      name: "Овсяные панкейки",
+      image: "images/pancake.jpg",
+      ingredients: ["Овсяная мука - 70г.", "Яйцо - 1шт.", "Молоко - 50г.", "Банан - 140г.", "Мёд по вкусу"]
+    },
+    {
+      name: "Шоколадный мусс",
+      image: "images/chocolate.jpg",
+      ingredients: ["Шоколад - 100г.", "Сливки - 200г.", "Яйцо - 1 шт.", "Сахар - 30г.", "Масло - 20г."]
+    },
+    {
+      name: "Ананасовый пирог",
+      image: "images/ananas.JPG",
+      ingredients: ["Яйца - 4 шт","Сахар - 160 г","Мука - 160 г","Соль - 1 щепотка","Ванильный сахар - 1 ч. ложка","Ананасы консервированные (кольца) - 5-6 шт.", "Масло сливочное - 50 г","Сахар коричневый - 100-120 г (по вкусу)"]
+    },
+    {
+      name: "Тыквенный суп",
+      image: "images/pumpkin.JPG",
+      ingredients: ["Тыква - 700г","Картофель - 3 шт.","Морковь - 1шт.","Соль -по вкусу","Лук репчатый - 1 шт.","Чеснок - 1-2 зубчика", "Масло оливковое - 3 ст. ложки","Семечки тыквенные"]
+    },
+  ];
+
+  // Выбираем случайный рецепт
+  const randomRecipe = recipes[Math.floor(Math.random() * recipes.length)];
+
+  // Отображаем на странице
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("recipeContainer");
+    container.innerHTML = `
+      <img src="${randomRecipe.image}" alt="${randomRecipe.name}" class="recipe-image">
+      <h4>${randomRecipe.name}</h4>
+      <p><strong>Ингредиенты:</strong> ${randomRecipe.ingredients.join(", ")}</p>
+    `;
+  });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const favoriteButtons = document.querySelectorAll(".favorite-btn");
+
+  // Загружаем избранное из LocalStorage или создаём пустой массив
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+  // Функция обновления кнопки
+  function updateButton(button, recipeId) {
+    if (favorites.includes(recipeId)) {
+      button.textContent = "💖 В избранном";
+      button.style.backgroundColor = "#e67e22";
+      button.style.color = "white";
+    } else {
+      button.textContent = "❤ Добавить в избранное";
+      button.style.backgroundColor = "";
+      button.style.color = "";
+    }
+  }
+
+  // Устанавливаем начальное состояние для каждой кнопки
+  favoriteButtons.forEach(button => {
+    const card = button.closest(".card");
+    const recipeId = card.dataset.recipeId;
+
+    updateButton(button, recipeId);
+
+    button.addEventListener("click", () => {
+      if (favorites.includes(recipeId)) {
+        favorites = favorites.filter(id => id !== recipeId);
+      } else {
+        favorites.push(recipeId);
+      }
+
+      // Сохраняем обновлённый список в LocalStorage
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+
+      updateButton(button, recipeId);
+    });
+  });
+});
+</script>
+
+
+
+      <!-- Раздел с рецептами -->
+      <section id="recipes" class="container recipes">
+        <h3>Рецепты</h3>
+        <div class="grid">
+
+          <article class="card" data-recipe-id="1">
+            <h4>Говяжьи рёбрышки в соусе барбекю</h4>
+            <img src="ribs.jpg" alt="Говяжьи рёбрышки в соусе барбекю" class="ribs-img"/>
+            <p class="time">Время: 2–2.5 часа · Порций: 4</p>
+
+            <h5>Ингредиенты</h5>
+            <ul>
+              <li>1.5 кг говяжьих рёбрышек</li>
+              <li>Соль, перец по вкусу</li>
+              <li>2 ст. л. растительного масла</li>
+              <li>1 большая луковица</li>
+              <li>3 зубчика чеснока</li>
+              <li>200 мл соуса барбекю</li>
+              <li>100 мл воды или бульона</li>
+              <li>1 ст. л. мёда</li>
+              <li>1 ч. л. паприки</li>
+            </ul>
+
+            <h5>Приготовление</h5>
+            <ol>
+              <li>Разогрейте духовку до 180°C. Нарежьте рёбрышки, посолите и поперчите.</li>
+              <li>Обжарьте рёбрышки до корочки, переложите в форму для запекания.</li>
+              <li>На сковороде обжарьте лук и чеснок, добавьте соус барбекю, воду, мёд и паприку.</li>
+              <li>Залейте рёбрышки соусом, накройте фольгой и запекайте 1.5 часа. Потом без фольги — ещё 30–40 мин.</li>
+              <li>Подавайте с пюре или овощами.</li>
+            </ol>
+            <button class="favorite-btn">❤ Добавить в избранное</button>
+          </article>
+
+          <article class="card" data-recipe-id="2">
+            <h4>Паста с чесночным соусом и брокколи</h4>
+            <img src="he.jpg" alt="Паста с брокколи" class="he-img"/>
+            <p class="time">Время: 20–25 мин · Порций: 2</p>
+            <h5>Ингредиенты</h5>
+            <ul>
+              <li>200 г пасты</li>
+              <li>200 г брокколи</li>
+              <li>2 зубчика чеснока</li>
+              <li>2 ст. л. оливкового масла</li>
+              <li>40 г тертого сыра</li>
+            </ul>
+            <h5>Приготовление</h5>
+            <ol>
+              <li>Отварите пасту, за 3 минуты до конца добавьте брокколи.</li>
+              <li>Обжарьте чеснок в масле, соедините всё с пастой и сыром.</li>
+            </ol>
+            <button class="favorite-btn">❤ Добавить в избранное</button>
+          </article>
+
+          <article class="card" data-recipe-id="3">
+  <h4>Куриное филе в сливочном соусе с грибами</h4>
+  <img src="chicken.jpg" alt="Куриное филе в сливочном соусе с грибами" class="chicken-img"/>
+  <p class="time">Время: 30–35 мин · Порций: 3</p>
+
+  <h5>Ингредиенты</h5>
+  <ul>
+    <li>500 г куриного филе</li>
+    <li>200 г шампиньонов</li>
+    <li>1 луковица</li>
+    <li>200 мл сливок (10–20%)</li>
+    <li>1 ст. л. масла (растительного или сливочного)</li>
+    <li>Соль, перец по вкусу</li>
+    <li>Петрушка для подачи</li>
+  </ul>
+
+  <h5>Приготовление</h5>
+  <ol>
+    <li>Нарежьте филе кубиками, грибы — пластинками, лук — мелко.</li>
+    <li>Обжарьте лук и грибы на сковороде до золотистого цвета.</li>
+    <li>Добавьте курицу, жарьте до готовности.</li>
+    <li>Влейте сливки, посолите и поперчите, тушите 10 минут.</li>
+    <li>Подавайте с картофельным пюре или пастой, посыпав зеленью.</li>
+  </ol>
+  <button class="favorite-btn">❤ Добавить в избранное</button>
+</article>
+
+
+          <article class="card" data-recipe-id="4">
+            <h4>Яблочный крамбл (быстрый десерт)</h4>
+            <img src="unnamed.jpg" alt="Яблочный крамбл" class="unnamed-img"/>
+            <p class="time">Время: 35 мин · Порций: 3–4</p>
+            <h5>Ингредиенты</h5>
+            <ul>
+              <li>3 яблока</li>
+              <li>2 ст. л. сахара</li>
+              <li>1 ч. л. корицы</li>
+              <li>70 г муки</li>
+              <li>50 г масла</li>
+              <li>30 г овсяных хлопьев</li>
+            </ul>
+            <h5>Приготовление</h5>
+            <ol>
+              <li>Смешайте яблоки с сахаром и корицей, выложите в форму.</li>
+              <li>Растереть масло с мукой и сахаром до крошки, добавить хлопья.</li>
+              <li>Посыпать яблоки и запекать при 180°C 25–30 минут.</li>
+            </ol>
+            <button class="favorite-btn">❤ Добавить в избранное</button>
+          </article>
+
+        </div>
+      </section>
+<div style="display: flex; justify-content: center;">
+  <h3>Пока ваше блюдо готовится сыграйте в мини-игру</h3>
+</div>
+
+
+
+   <!-- 🔹 Кнопка и контейнер -->
+<div style="text-align: center; margin-top: 40px;">
+  <button id="playButton" class="cook-button">🍳 Запустить игру</button>
+  <div id="gameContainer" style="display: flex; justify-content: center; margin-top: 20px;"></div>
+</div>
+
+<!-- 🔹 Стили кнопки -->
+<style>
+  .cook-button {
+    background-color: #e67e22; /* апельсиновый оттенок */
+    color: white;
+    font-size: 18px;
+    font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(230, 126, 34, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .cook-button:hover {
+    background-color: #d35400;
+    box-shadow: 0 8px 16px rgba(211, 84, 0, 0.4);
+    transform: scale(1.05);
+  }
+
+  .cook-button:active {
+    transform: scale(0.97);
+  }
+</style>
+
+<!-- 🔹 Скрипт -->
+<script>
+  document.getElementById("playButton").addEventListener("click", function() {
+    const container = document.getElementById("gameContainer");
+    container.innerHTML = `
+      <iframe 
+        src="https://archive.org/embed/battle_chess_1988" 
+        width="560" 
+        height="384" 
+        frameborder="0" 
+        webkitallowfullscreen="true" 
+        mozallowfullscreen="true" 
+        allowfullscreen>
+      </iframe>
+    `;
+  });
+</script>
+
+
+
+      <section id="about" class="container about">
+        <h3>О сайте</h3>
+        <p>Если вы любите готовить вкусненькое, то этот сайт для вас. Картинки сделаны c помомщью ИИ</p>
+      </section>
+
+      
+      <section id="contacts" class="container contacts">
+        <h3>Контакты</h3>
+        <p>Альбина +777777777</p>
+      </section>
+
+      
+      <footer class="site-footer">
+        <div class="container">
+          <p>© 2025 Кулинария — сделано с любовью ❤️</p>
+        </div>
+      </footer>
+    </main>
+<img src="right.jpg" alt="Правая картинка" class="side-img right">
+  </div>
+  
+</body>
+</html>
+    
+
+
